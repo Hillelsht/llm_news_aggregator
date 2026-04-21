@@ -1,0 +1,23 @@
+#!/bin/sh
+# Pre-commit: block .env files, lint staged JS/JSX
+
+# Block .env files from being committed
+if git diff --cached --name-only | grep -qE '\.env$|\.env\.local$|\.env\.production$'; then
+  echo "ERROR: Attempt to commit .env file detected. Remove it from staging."
+  exit 1
+fi
+
+# Lint staged .js/.jsx files if eslint is available
+STAGED=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(js|jsx)$')
+
+if [ -n "$STAGED" ]; then
+  if command -v npx > /dev/null 2>&1; then
+    echo "$STAGED" | xargs npx eslint --no-ignore 2>&1
+    if [ $? -ne 0 ]; then
+      echo "ESLint errors found. Fix them before committing."
+      exit 1
+    fi
+  fi
+fi
+
+exit 0

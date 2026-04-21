@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(textutil -convert txt -stdout /Users/hillelshteyn/Desktop/PROJECTS/final_project/Task_Management_Project.docx)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -c \" from docx import Document doc = Document\\('Task_Management_Project.docx'\\) for i, para in enumerate\\(doc.paragraphs\\): if para.text.strip\\(\\): print\\(f'{i:4d} | Style: {para.style.name:30s} | {para.text[:120]}'\\) \")",
+      "Bash(pip3 show *)",
+      "Bash(python3 -c \"from docx import Document; print\\('available'\\)\")",
+      "Bash(pip3 list *)",
+      "Bash(unzip -p Task_Management_Project.docx word/document.xml)",
+      "Bash(unzip -l Task_Management_Project.docx)",
+      "Bash(unzip -p Task_Management_Project.docx word/styles.xml)",
+      "Bash(mkdir -p /Users/hillelshteyn/Desktop/PROJECTS/final_project/database /Users/hillelshteyn/Desktop/PROJECTS/final_project/backend/config)",
+      "Bash(npm init *)",
+      "Bash(chmod +x /Users/hillelshteyn/Desktop/PROJECTS/final_project/hooks/pre-commit /Users/hillelshteyn/Desktop/PROJECTS/final_project/hooks/pre-push)"
+    ]
+  }
+}

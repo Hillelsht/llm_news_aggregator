@@ -1,0 +1,12 @@
+#!/bin/sh
+# Pre-push: block direct push to main
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+
+if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "master" ]; then
+  echo "ERROR: Direct push to $BRANCH is not allowed."
+  echo "Create a feature branch and open a pull request."
+  exit 1
+fi
+
+exit 0
